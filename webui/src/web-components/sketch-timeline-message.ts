@@ -913,14 +913,14 @@ export class SketchTimelineMessage extends SketchTailwindElement {
             >
               <div class="relative">
                 <div
-                  class="absolute top-1 right-1 z-10 opacity-0 hover:opacity-100 transition-opacity duration-200 flex gap-1.5"
+                  class="absolute top-1 right-1 z-10 opacity-30 hover:opacity-100 transition-opacity duration-200 flex gap-1.5"
                 >
                   ${copyButton(this.message?.content)}
                   <button
-                    class="bg-transparent border-none ${this.message?.type ===
+                    class="bg-black/10 dark:bg-white/10 border-none ${this.message?.type ===
                     "user"
-                      ? "text-white/80 hover:bg-white/15"
-                      : "text-black/60 dark:text-neutral-400 hover:bg-black/8 dark:hover:bg-white/10"} cursor-pointer p-0.5 rounded-full flex items-center justify-center w-6 h-6 transition-all duration-150"
+                      ? "text-white hover:bg-white/25"
+                      : "text-black/80 dark:text-neutral-200 hover:bg-black/20 dark:hover:bg-white/20"} cursor-pointer p-0.5 rounded-full flex items-center justify-center w-6 h-6 transition-all duration-150"
                     title="Show message details"
                     @click=${this._toggleInfo}
                   >
@@ -944,10 +944,9 @@ export class SketchTimelineMessage extends SketchTailwindElement {
                 ${this.message?.content
                   ? html`
                       <div
-                        class="mb-0 font-sans py-0.5 select-text cursor-text text-sm leading-relaxed text-left box-border markdown-content"
+                        class="mb-0 font-sans py-0.5 pr-16 select-text cursor-text text-sm leading-relaxed text-left box-border markdown-content"
                         style="max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; hyphens: auto;"
                         @click=${this.handleCodeCopy}
-                        class="overflow-x-auto mb-0 font-sans py-0.5 select-text cursor-text text-sm leading-relaxed text-left min-w-[200px] box-border mx-auto markdown-content"
                       >
                         ${unsafeHTML(
                           this.renderMarkdown(this.message?.content),
@@ -1174,7 +1173,7 @@ function copyButton(textToCopy: string) {
   </svg>`;
 
   const ret = html`<button
-    class="bg-transparent border-none cursor-pointer p-0.5 rounded-full flex items-center justify-center w-6 h-6 transition-all duration-150"
+    class="bg-black/10 dark:bg-white/10 border-none cursor-pointer p-0.5 rounded-full flex items-center justify-center w-6 h-6 transition-all duration-150 hover:bg-black/20 dark:hover:bg-white/20 text-black/80 dark:text-neutral-200"
     title="Copy to clipboard"
     @click=${(e: Event) => {
       e.stopPropagation();
